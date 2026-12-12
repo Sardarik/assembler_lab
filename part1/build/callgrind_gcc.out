@@ -1,0 +1,32 @@
+# callgrind format
+version: 1
+creator: callgrind-3.22.0
+pid: 547
+cmd:  ./part1/build/measure_gcc
+part: 1
+
+
+desc: I1 cache: 
+desc: D1 cache: 
+desc: LL cache: 
+
+desc: Timerange: Basic block 0 - 35
+desc: Trigger: Program termination
+
+positions: line
+events: Ir
+summary: 0
+
+
+ob=(1) /lab/part1/build/measure_gcc
+fl=(1) ???
+fn=(0) main
+0 6
+cfn=(2) popcount_c
+calls=1 0 
+0 197
+
+fn=(2)
+0 197
+
+totals: 203

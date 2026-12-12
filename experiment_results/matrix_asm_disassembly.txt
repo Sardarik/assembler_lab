@@ -1,0 +1,200 @@
+
+part2/build/matrix_asm.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <matrix_trace_asm>:
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	53                   	push   rbx
+   5:	41 54                	push   r12
+   7:	41 55                	push   r13
+   9:	41 56                	push   r14
+   b:	41 57                	push   r15
+   d:	48 83 ec 78          	sub    rsp,0x78
+  11:	48 89 fb             	mov    rbx,rdi
+  14:	49 89 f4             	mov    r12,rsi
+  17:	49 89 d5             	mov    r13,rdx
+  1a:	49 89 ce             	mov    r14,rcx
+  1d:	c7 03 00 00 00 00    	mov    DWORD PTR [rbx],0x0
+  23:	48 c7 43 08 00 00 00 00 	mov    QWORD PTR [rbx+0x8],0x0
+  2b:	48 c7 43 10 00 00 00 00 	mov    QWORD PTR [rbx+0x10],0x0
+  33:	48 c7 43 18 00 00 00 00 	mov    QWORD PTR [rbx+0x18],0x0
+  3b:	4d 85 e4             	test   r12,r12
+  3e:	0f 84 01 02 00 00    	je     245 <matrix_trace_asm.badarg>
+  44:	49 83 7c 24 20 11    	cmp    QWORD PTR [r12+0x20],0x11
+  4a:	0f 85 f5 01 00 00    	jne    245 <matrix_trace_asm.badarg>
+  50:	4d 8b 7c 24 10       	mov    r15,QWORD PTR [r12+0x10]
+  55:	4d 3b 7c 24 18       	cmp    r15,QWORD PTR [r12+0x18]
+  5a:	0f 85 e5 01 00 00    	jne    245 <matrix_trace_asm.badarg>
+  60:	49 8b 44 24 28       	mov    rax,QWORD PTR [r12+0x28]
+  65:	4c 39 f8             	cmp    rax,r15
+  68:	0f 82 d7 01 00 00    	jb     245 <matrix_trace_asm.badarg>
+  6e:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+  72:	4d 85 ff             	test   r15,r15
+  75:	0f 84 b6 01 00 00    	je     231 <matrix_trace_asm.empty>
+  7b:	49 8b 04 24          	mov    rax,QWORD PTR [r12]
+  7f:	48 85 c0             	test   rax,rax
+  82:	0f 84 bd 01 00 00    	je     245 <matrix_trace_asm.badarg>
+  88:	48 89 45 c8          	mov    QWORD PTR [rbp-0x38],rax
+  8c:	49 8b 44 24 08       	mov    rax,QWORD PTR [r12+0x8]
+  91:	48 85 c0             	test   rax,rax
+  94:	0f 84 ab 01 00 00    	je     245 <matrix_trace_asm.badarg>
+  9a:	48 89 45 c0          	mov    QWORD PTR [rbp-0x40],rax
+  9e:	4c 89 f8             	mov    rax,r15
+  a1:	48 f7 65 d0          	mul    QWORD PTR [rbp-0x30]
+  a5:	48 85 d2             	test   rdx,rdx
+  a8:	0f 85 9f 01 00 00    	jne    24d <matrix_trace_asm.overflow>
+  ae:	48 89 c2             	mov    rdx,rax
+  b1:	48 c1 ea 3e          	shr    rdx,0x3e
+  b5:	48 85 d2             	test   rdx,rdx
+  b8:	0f 85 8f 01 00 00    	jne    24d <matrix_trace_asm.overflow>
+  be:	4c 89 f8             	mov    rax,r15
+  c1:	49 f7 e7             	mul    r15
+  c4:	48 85 d2             	test   rdx,rdx
+  c7:	0f 85 80 01 00 00    	jne    24d <matrix_trace_asm.overflow>
+  cd:	4c 01 f8             	add    rax,r15
+  d0:	0f 82 77 01 00 00    	jb     24d <matrix_trace_asm.overflow>
+  d6:	48 89 45 b8          	mov    QWORD PTR [rbp-0x48],rax
+  da:	48 c7 45 b0 00 00 00 00 	mov    QWORD PTR [rbp-0x50],0x0
+  e2:	48 c7 45 a8 00 00 00 00 	mov    QWORD PTR [rbp-0x58],0x0
+  ea:	48 c7 45 a0 00 00 00 00 	mov    QWORD PTR [rbp-0x60],0x0
+  f2:	48 c7 45 98 00 00 00 00 	mov    QWORD PTR [rbp-0x68],0x0
+  fa:	4d 85 ed             	test   r13,r13
+  fd:	74 0e                	je     10d <matrix_trace_asm.trace_a_start>
+  ff:	48 31 ff             	xor    rdi,rdi
+ 102:	48 8b 75 b8          	mov    rsi,QWORD PTR [rbp-0x48]
+ 106:	4c 89 f2             	mov    rdx,r14
+ 109:	41 ff d5             	call   r13
+ 10c:	fc                   	cld
+
+000000000000010d <matrix_trace_asm.trace_a_start>:
+ 10d:	48 c7 45 a0 00 00 00 00 	mov    QWORD PTR [rbp-0x60],0x0
+
+0000000000000115 <matrix_trace_asm.trace_a_loop>:
+ 115:	48 8b 45 a0          	mov    rax,QWORD PTR [rbp-0x60]
+ 119:	4c 39 f8             	cmp    rax,r15
+ 11c:	73 4d                	jae    16b <matrix_trace_asm.trace_ab_start>
+ 11e:	48 f7 65 d0          	mul    QWORD PTR [rbp-0x30]
+ 122:	48 03 45 a0          	add    rax,QWORD PTR [rbp-0x60]
+ 126:	48 c1 e0 02          	shl    rax,0x2
+ 12a:	48 03 45 c8          	add    rax,QWORD PTR [rbp-0x38]
+ 12e:	48 63 10             	movsxd rdx,DWORD PTR [rax]
+ 131:	48 01 53 08          	add    QWORD PTR [rbx+0x8],rdx
+ 135:	48 ff 45 b0          	inc    QWORD PTR [rbp-0x50]
+ 139:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 13d:	48 2b 45 a8          	sub    rax,QWORD PTR [rbp-0x58]
+ 141:	48 3d 00 10 00 00    	cmp    rax,0x1000
+ 147:	72 1c                	jb     165 <matrix_trace_asm.trace_a_next>
+ 149:	4d 85 ed             	test   r13,r13
+ 14c:	74 0f                	je     15d <matrix_trace_asm.trace_a_update_progress>
+ 14e:	48 8b 7d b0          	mov    rdi,QWORD PTR [rbp-0x50]
+ 152:	48 8b 75 b8          	mov    rsi,QWORD PTR [rbp-0x48]
+ 156:	4c 89 f2             	mov    rdx,r14
+ 159:	41 ff d5             	call   r13
+ 15c:	fc                   	cld
+
+000000000000015d <matrix_trace_asm.trace_a_update_progress>:
+ 15d:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 161:	48 89 45 a8          	mov    QWORD PTR [rbp-0x58],rax
+
+0000000000000165 <matrix_trace_asm.trace_a_next>:
+ 165:	48 ff 45 a0          	inc    QWORD PTR [rbp-0x60]
+ 169:	eb aa                	jmp    115 <matrix_trace_asm.trace_a_loop>
+
+000000000000016b <matrix_trace_asm.trace_ab_start>:
+ 16b:	48 c7 45 a0 00 00 00 00 	mov    QWORD PTR [rbp-0x60],0x0
+
+0000000000000173 <matrix_trace_asm.outer_loop>:
+ 173:	48 8b 45 a0          	mov    rax,QWORD PTR [rbp-0x60]
+ 177:	4c 39 f8             	cmp    rax,r15
+ 17a:	0f 83 91 00 00 00    	jae    211 <matrix_trace_asm.calculation_finished>
+ 180:	48 c7 45 98 00 00 00 00 	mov    QWORD PTR [rbp-0x68],0x0
+
+0000000000000188 <matrix_trace_asm.inner_loop>:
+ 188:	48 8b 45 98          	mov    rax,QWORD PTR [rbp-0x68]
+ 18c:	4c 39 f8             	cmp    rax,r15
+ 18f:	73 77                	jae    208 <matrix_trace_asm.next_row>
+ 191:	48 8b 45 a0          	mov    rax,QWORD PTR [rbp-0x60]
+ 195:	48 f7 65 d0          	mul    QWORD PTR [rbp-0x30]
+ 199:	48 03 45 98          	add    rax,QWORD PTR [rbp-0x68]
+ 19d:	48 c1 e0 02          	shl    rax,0x2
+ 1a1:	48 03 45 c8          	add    rax,QWORD PTR [rbp-0x38]
+ 1a5:	4c 63 00             	movsxd r8,DWORD PTR [rax]
+ 1a8:	48 8b 45 98          	mov    rax,QWORD PTR [rbp-0x68]
+ 1ac:	48 f7 65 d0          	mul    QWORD PTR [rbp-0x30]
+ 1b0:	48 03 45 a0          	add    rax,QWORD PTR [rbp-0x60]
+ 1b4:	48 c1 e0 02          	shl    rax,0x2
+ 1b8:	48 03 45 c0          	add    rax,QWORD PTR [rbp-0x40]
+ 1bc:	48 63 10             	movsxd rdx,DWORD PTR [rax]
+ 1bf:	4c 0f af c2          	imul   r8,rdx
+ 1c3:	4c 89 c2             	mov    rdx,r8
+ 1c6:	48 c1 fa 3f          	sar    rdx,0x3f
+ 1ca:	4c 01 43 10          	add    QWORD PTR [rbx+0x10],r8
+ 1ce:	48 11 53 18          	adc    QWORD PTR [rbx+0x18],rdx
+ 1d2:	48 ff 45 b0          	inc    QWORD PTR [rbp-0x50]
+ 1d6:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 1da:	48 2b 45 a8          	sub    rax,QWORD PTR [rbp-0x58]
+ 1de:	48 3d 00 10 00 00    	cmp    rax,0x1000
+ 1e4:	72 1c                	jb     202 <matrix_trace_asm.inner_next>
+ 1e6:	4d 85 ed             	test   r13,r13
+ 1e9:	74 0f                	je     1fa <matrix_trace_asm.inner_update_progress>
+ 1eb:	48 8b 7d b0          	mov    rdi,QWORD PTR [rbp-0x50]
+ 1ef:	48 8b 75 b8          	mov    rsi,QWORD PTR [rbp-0x48]
+ 1f3:	4c 89 f2             	mov    rdx,r14
+ 1f6:	41 ff d5             	call   r13
+ 1f9:	fc                   	cld
+
+00000000000001fa <matrix_trace_asm.inner_update_progress>:
+ 1fa:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 1fe:	48 89 45 a8          	mov    QWORD PTR [rbp-0x58],rax
+
+0000000000000202 <matrix_trace_asm.inner_next>:
+ 202:	48 ff 45 98          	inc    QWORD PTR [rbp-0x68]
+ 206:	eb 80                	jmp    188 <matrix_trace_asm.inner_loop>
+
+0000000000000208 <matrix_trace_asm.next_row>:
+ 208:	48 ff 45 a0          	inc    QWORD PTR [rbp-0x60]
+ 20c:	e9 62 ff ff ff       	jmp    173 <matrix_trace_asm.outer_loop>
+
+0000000000000211 <matrix_trace_asm.calculation_finished>:
+ 211:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+ 215:	48 3b 45 b8          	cmp    rax,QWORD PTR [rbp-0x48]
+ 219:	74 38                	je     253 <matrix_trace_asm.return>
+ 21b:	4d 85 ed             	test   r13,r13
+ 21e:	74 33                	je     253 <matrix_trace_asm.return>
+ 220:	48 8b 7d b8          	mov    rdi,QWORD PTR [rbp-0x48]
+ 224:	48 8b 75 b8          	mov    rsi,QWORD PTR [rbp-0x48]
+ 228:	4c 89 f2             	mov    rdx,r14
+ 22b:	41 ff d5             	call   r13
+ 22e:	fc                   	cld
+ 22f:	eb 22                	jmp    253 <matrix_trace_asm.return>
+
+0000000000000231 <matrix_trace_asm.empty>:
+ 231:	4d 85 ed             	test   r13,r13
+ 234:	74 1d                	je     253 <matrix_trace_asm.return>
+ 236:	48 31 ff             	xor    rdi,rdi
+ 239:	48 31 f6             	xor    rsi,rsi
+ 23c:	4c 89 f2             	mov    rdx,r14
+ 23f:	41 ff d5             	call   r13
+ 242:	fc                   	cld
+ 243:	eb 0e                	jmp    253 <matrix_trace_asm.return>
+
+0000000000000245 <matrix_trace_asm.badarg>:
+ 245:	c7 03 03 00 00 00    	mov    DWORD PTR [rbx],0x3
+ 24b:	eb 06                	jmp    253 <matrix_trace_asm.return>
+
+000000000000024d <matrix_trace_asm.overflow>:
+ 24d:	c7 03 02 00 00 00    	mov    DWORD PTR [rbx],0x2
+
+0000000000000253 <matrix_trace_asm.return>:
+ 253:	48 89 d8             	mov    rax,rbx
+ 256:	48 83 c4 78          	add    rsp,0x78
+ 25a:	41 5f                	pop    r15
+ 25c:	41 5e                	pop    r14
+ 25e:	41 5d                	pop    r13
+ 260:	41 5c                	pop    r12
+ 262:	5b                   	pop    rbx
+ 263:	5d                   	pop    rbp
+ 264:	c3                   	ret

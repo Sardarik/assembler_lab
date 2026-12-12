@@ -1,0 +1,43 @@
+# callgrind format
+version: 1
+creator: callgrind-3.22.0
+pid: 546
+cmd:  ./part1/build/measure_mod
+part: 1
+
+
+desc: I1 cache: 
+desc: D1 cache: 
+desc: LL cache: 
+
+desc: Timerange: Basic block 0 - 100
+desc: Trigger: Program termination
+
+positions: line
+events: Ir
+summary: 0
+
+
+ob=(1) /lab/part1/build/measure_mod
+fl=(1) ???
+fn=(2) solve_mod
+0 10
+cfn=(3) solve_mod'2
+calls=1 0 
+0 411
+0 3
+
+fn=(3)
+0 315
+cfn=(3)
+calls=31 0 
+0 6293
+0 96
+
+fn=(0) main
+0 6
+cfn=(2)
+calls=1 0 
+0 424
+
+totals: 430

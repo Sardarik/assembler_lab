@@ -1,0 +1,476 @@
+
+part2/build/matrix_inline_gcc_O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <report_progress>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 20          	sub    rsp,0x20
+   c:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  10:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  14:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+  18:	48 89 4d e0          	mov    QWORD PTR [rbp-0x20],rcx
+  1c:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+  21:	74 19                	je     3c <report_progress+0x3c>
+  23:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  27:	48 8b 4d e0          	mov    rcx,QWORD PTR [rbp-0x20]
+  2b:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  2f:	4c 8b 45 f8          	mov    r8,QWORD PTR [rbp-0x8]
+  33:	48 89 ce             	mov    rsi,rcx
+  36:	48 89 c7             	mov    rdi,rax
+  39:	41 ff d0             	call   r8
+  3c:	90                   	nop
+  3d:	c9                   	leave
+  3e:	c3                   	ret
+
+000000000000003f <matrix_trace_inline>:
+  3f:	f3 0f 1e fa          	endbr64
+  43:	55                   	push   rbp
+  44:	48 89 e5             	mov    rbp,rsp
+  47:	53                   	push   rbx
+  48:	48 81 ec 68 01 00 00 	sub    rsp,0x168
+  4f:	48 89 bd a8 fe ff ff 	mov    QWORD PTR [rbp-0x158],rdi
+  56:	48 89 b5 a0 fe ff ff 	mov    QWORD PTR [rbp-0x160],rsi
+  5d:	48 89 95 98 fe ff ff 	mov    QWORD PTR [rbp-0x168],rdx
+  64:	48 89 8d 90 fe ff ff 	mov    QWORD PTR [rbp-0x170],rcx
+  6b:	64 48 8b 04 25 28 00 00 00 	mov    rax,QWORD PTR fs:0x28
+  74:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  78:	31 c0                	xor    eax,eax
+  7a:	c7 45 c0 00 00 00 00 	mov    DWORD PTR [rbp-0x40],0x0
+  81:	48 c7 45 c8 00 00 00 00 	mov    QWORD PTR [rbp-0x38],0x0
+  89:	48 c7 45 d0 00 00 00 00 	mov    QWORD PTR [rbp-0x30],0x0
+  91:	48 c7 45 d8 00 00 00 00 	mov    QWORD PTR [rbp-0x28],0x0
+  99:	48 83 bd a0 fe ff ff 00 	cmp    QWORD PTR [rbp-0x160],0x0
+  a1:	75 32                	jne    d5 <matrix_trace_inline+0x96>
+  a3:	c7 45 c0 03 00 00 00 	mov    DWORD PTR [rbp-0x40],0x3
+  aa:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+  b1:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+  b5:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+  b9:	48 89 01             	mov    QWORD PTR [rcx],rax
+  bc:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+  c0:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  c4:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+  c8:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+  cc:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+  d0:	e9 20 08 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+  d5:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  dc:	48 8b 40 10          	mov    rax,QWORD PTR [rax+0x10]
+  e0:	48 89 85 00 ff ff ff 	mov    QWORD PTR [rbp-0x100],rax
+  e7:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  ee:	48 8b 40 28          	mov    rax,QWORD PTR [rax+0x28]
+  f2:	48 89 85 08 ff ff ff 	mov    QWORD PTR [rbp-0xf8],rax
+  f9:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 100:	48 8b 40 20          	mov    rax,QWORD PTR [rax+0x20]
+ 104:	48 83 f8 11          	cmp    rax,0x11
+ 108:	75 54                	jne    15e <matrix_trace_inline+0x11f>
+ 10a:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 111:	48 8b 50 10          	mov    rdx,QWORD PTR [rax+0x10]
+ 115:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 11c:	48 8b 40 18          	mov    rax,QWORD PTR [rax+0x18]
+ 120:	48 39 c2             	cmp    rdx,rax
+ 123:	75 39                	jne    15e <matrix_trace_inline+0x11f>
+ 125:	48 8b 85 08 ff ff ff 	mov    rax,QWORD PTR [rbp-0xf8]
+ 12c:	48 3b 85 00 ff ff ff 	cmp    rax,QWORD PTR [rbp-0x100]
+ 133:	72 29                	jb     15e <matrix_trace_inline+0x11f>
+ 135:	48 83 bd 00 ff ff ff 00 	cmp    QWORD PTR [rbp-0x100],0x0
+ 13d:	74 51                	je     190 <matrix_trace_inline+0x151>
+ 13f:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 146:	48 8b 00             	mov    rax,QWORD PTR [rax]
+ 149:	48 85 c0             	test   rax,rax
+ 14c:	74 10                	je     15e <matrix_trace_inline+0x11f>
+ 14e:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 155:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+ 159:	48 85 c0             	test   rax,rax
+ 15c:	75 32                	jne    190 <matrix_trace_inline+0x151>
+ 15e:	c7 45 c0 03 00 00 00 	mov    DWORD PTR [rbp-0x40],0x3
+ 165:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 16c:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 170:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 174:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 177:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 17b:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 17f:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 183:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 187:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 18b:	e9 65 07 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 190:	48 83 bd 00 ff ff ff 00 	cmp    QWORD PTR [rbp-0x100],0x0
+ 198:	75 4b                	jne    1e5 <matrix_trace_inline+0x1a6>
+ 19a:	48 8b b5 90 fe ff ff 	mov    rsi,QWORD PTR [rbp-0x170]
+ 1a1:	48 8b 85 98 fe ff ff 	mov    rax,QWORD PTR [rbp-0x168]
+ 1a8:	b9 00 00 00 00       	mov    ecx,0x0
+ 1ad:	ba 00 00 00 00       	mov    edx,0x0
+ 1b2:	48 89 c7             	mov    rdi,rax
+ 1b5:	e8 46 fe ff ff       	call   0 <report_progress>
+ 1ba:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 1c1:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 1c5:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 1c9:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 1cc:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 1d0:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 1d4:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 1d8:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 1dc:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 1e0:	e9 10 07 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 1e5:	b9 00 00 00 00       	mov    ecx,0x0
+ 1ea:	48 8b 85 00 ff ff ff 	mov    rax,QWORD PTR [rbp-0x100]
+ 1f1:	48 f7 a5 08 ff ff ff 	mul    QWORD PTR [rbp-0xf8]
+ 1f8:	71 05                	jno    1ff <matrix_trace_inline+0x1c0>
+ 1fa:	b9 01 00 00 00       	mov    ecx,0x1
+ 1ff:	48 89 c8             	mov    rax,rcx
+ 202:	48 85 c0             	test   rax,rax
+ 205:	74 32                	je     239 <matrix_trace_inline+0x1fa>
+ 207:	c7 45 c0 02 00 00 00 	mov    DWORD PTR [rbp-0x40],0x2
+ 20e:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 215:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 219:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 21d:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 220:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 224:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 228:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 22c:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 230:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 234:	e9 bc 06 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 239:	48 8b 85 00 ff ff ff 	mov    rax,QWORD PTR [rbp-0x100]
+ 240:	48 0f af 85 08 ff ff ff 	imul   rax,QWORD PTR [rbp-0xf8]
+ 248:	48 89 85 10 ff ff ff 	mov    QWORD PTR [rbp-0xf0],rax
+ 24f:	48 b8 ff ff ff ff ff ff ff 3f 	movabs rax,0x3fffffffffffffff
+ 259:	48 3b 85 10 ff ff ff 	cmp    rax,QWORD PTR [rbp-0xf0]
+ 260:	73 32                	jae    294 <matrix_trace_inline+0x255>
+ 262:	c7 45 c0 02 00 00 00 	mov    DWORD PTR [rbp-0x40],0x2
+ 269:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 270:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 274:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 278:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 27b:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 27f:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 283:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 287:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 28b:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 28f:	e9 61 06 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 294:	b9 00 00 00 00       	mov    ecx,0x0
+ 299:	48 8b 85 00 ff ff ff 	mov    rax,QWORD PTR [rbp-0x100]
+ 2a0:	48 f7 a5 00 ff ff ff 	mul    QWORD PTR [rbp-0x100]
+ 2a7:	71 05                	jno    2ae <matrix_trace_inline+0x26f>
+ 2a9:	b9 01 00 00 00       	mov    ecx,0x1
+ 2ae:	48 89 c8             	mov    rax,rcx
+ 2b1:	48 85 c0             	test   rax,rax
+ 2b4:	74 32                	je     2e8 <matrix_trace_inline+0x2a9>
+ 2b6:	c7 45 c0 02 00 00 00 	mov    DWORD PTR [rbp-0x40],0x2
+ 2bd:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 2c4:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 2c8:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 2cc:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 2cf:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 2d3:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 2d7:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 2db:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 2df:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 2e3:	e9 0d 06 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 2e8:	48 8b 85 00 ff ff ff 	mov    rax,QWORD PTR [rbp-0x100]
+ 2ef:	48 0f af c0          	imul   rax,rax
+ 2f3:	48 89 85 18 ff ff ff 	mov    QWORD PTR [rbp-0xe8],rax
+ 2fa:	48 8b 85 00 ff ff ff 	mov    rax,QWORD PTR [rbp-0x100]
+ 301:	48 f7 d0             	not    rax
+ 304:	48 3b 85 18 ff ff ff 	cmp    rax,QWORD PTR [rbp-0xe8]
+ 30b:	73 32                	jae    33f <matrix_trace_inline+0x300>
+ 30d:	c7 45 c0 02 00 00 00 	mov    DWORD PTR [rbp-0x40],0x2
+ 314:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 31b:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 31f:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 323:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 326:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 32a:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 32e:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 332:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 336:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 33a:	e9 b6 05 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 33f:	48 8b 95 00 ff ff ff 	mov    rdx,QWORD PTR [rbp-0x100]
+ 346:	48 8b 85 18 ff ff ff 	mov    rax,QWORD PTR [rbp-0xe8]
+ 34d:	48 01 d0             	add    rax,rdx
+ 350:	48 89 85 20 ff ff ff 	mov    QWORD PTR [rbp-0xe0],rax
+ 357:	48 c7 85 c8 fe ff ff 00 00 00 00 	mov    QWORD PTR [rbp-0x138],0x0
+ 362:	48 c7 85 d0 fe ff ff 00 00 00 00 	mov    QWORD PTR [rbp-0x130],0x0
+ 36d:	48 8b 95 20 ff ff ff 	mov    rdx,QWORD PTR [rbp-0xe0]
+ 374:	48 8b b5 90 fe ff ff 	mov    rsi,QWORD PTR [rbp-0x170]
+ 37b:	48 8b 85 98 fe ff ff 	mov    rax,QWORD PTR [rbp-0x168]
+ 382:	48 89 d1             	mov    rcx,rdx
+ 385:	ba 00 00 00 00       	mov    edx,0x0
+ 38a:	48 89 c7             	mov    rdi,rax
+ 38d:	e8 6e fc ff ff       	call   0 <report_progress>
+ 392:	48 c7 85 d8 fe ff ff 00 00 00 00 	mov    QWORD PTR [rbp-0x128],0x0
+ 39d:	e9 ad 01 00 00       	jmp    54f <matrix_trace_inline+0x510>
+ 3a2:	48 8b 85 00 ff ff ff 	mov    rax,QWORD PTR [rbp-0x100]
+ 3a9:	48 2b 85 d8 fe ff ff 	sub    rax,QWORD PTR [rbp-0x128]
+ 3b0:	48 89 85 e0 fe ff ff 	mov    QWORD PTR [rbp-0x120],rax
+ 3b7:	48 8b 85 d0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x130]
+ 3be:	48 2b 85 c8 fe ff ff 	sub    rax,QWORD PTR [rbp-0x138]
+ 3c5:	48 05 00 10 00 00    	add    rax,0x1000
+ 3cb:	48 89 85 68 ff ff ff 	mov    QWORD PTR [rbp-0x98],rax
+ 3d2:	48 8b 85 e0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x120]
+ 3d9:	48 39 85 68 ff ff ff 	cmp    QWORD PTR [rbp-0x98],rax
+ 3e0:	73 0e                	jae    3f0 <matrix_trace_inline+0x3b1>
+ 3e2:	48 8b 85 68 ff ff ff 	mov    rax,QWORD PTR [rbp-0x98]
+ 3e9:	48 89 85 e0 fe ff ff 	mov    QWORD PTR [rbp-0x120],rax
+ 3f0:	48 c7 85 e8 fe ff ff 00 00 00 00 	mov    QWORD PTR [rbp-0x118],0x0
+ 3fb:	e9 d7 00 00 00       	jmp    4d7 <matrix_trace_inline+0x498>
+ 400:	48 8b 95 d8 fe ff ff 	mov    rdx,QWORD PTR [rbp-0x128]
+ 407:	48 8b 85 e8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x118]
+ 40e:	48 01 d0             	add    rax,rdx
+ 411:	48 89 85 70 ff ff ff 	mov    QWORD PTR [rbp-0x90],rax
+ 418:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 41f:	48 8b 00             	mov    rax,QWORD PTR [rax]
+ 422:	48 8b 95 08 ff ff ff 	mov    rdx,QWORD PTR [rbp-0xf8]
+ 429:	48 83 c2 01          	add    rdx,0x1
+ 42d:	48 0f af 95 70 ff ff ff 	imul   rdx,QWORD PTR [rbp-0x90]
+ 435:	48 c1 e2 02          	shl    rdx,0x2
+ 439:	48 01 d0             	add    rax,rdx
+ 43c:	8b 00                	mov    eax,DWORD PTR [rax]
+ 43e:	89 85 c4 fe ff ff    	mov    DWORD PTR [rbp-0x13c],eax
+ 444:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 448:	8b 85 c4 fe ff ff    	mov    eax,DWORD PTR [rbp-0x13c]
+ 44e:	48 98                	cdqe
+ 450:	b9 00 00 00 00       	mov    ecx,0x0
+ 455:	48 01 d0             	add    rax,rdx
+ 458:	71 05                	jno    45f <matrix_trace_inline+0x420>
+ 45a:	b9 01 00 00 00       	mov    ecx,0x1
+ 45f:	48 89 45 a0          	mov    QWORD PTR [rbp-0x60],rax
+ 463:	48 89 c8             	mov    rax,rcx
+ 466:	83 e0 01             	and    eax,0x1
+ 469:	84 c0                	test   al,al
+ 46b:	74 32                	je     49f <matrix_trace_inline+0x460>
+ 46d:	c7 45 c0 02 00 00 00 	mov    DWORD PTR [rbp-0x40],0x2
+ 474:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 47b:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 47f:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 483:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 486:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 48a:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 48e:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 492:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 496:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 49a:	e9 56 04 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 49f:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+ 4a3:	48 89 85 78 ff ff ff 	mov    QWORD PTR [rbp-0x88],rax
+ 4aa:	8b 85 c4 fe ff ff    	mov    eax,DWORD PTR [rbp-0x13c]
+ 4b0:	48 63 d0             	movsxd rdx,eax
+ 4b3:	48 8b 85 78 ff ff ff 	mov    rax,QWORD PTR [rbp-0x88]
+ 4ba:	48 01 d0             	add    rax,rdx
+ 4bd:	48 89 85 78 ff ff ff 	mov    QWORD PTR [rbp-0x88],rax
+ 4c4:	48 8b 85 78 ff ff ff 	mov    rax,QWORD PTR [rbp-0x88]
+ 4cb:	48 89 45 c8          	mov    QWORD PTR [rbp-0x38],rax
+ 4cf:	48 83 85 e8 fe ff ff 01 	add    QWORD PTR [rbp-0x118],0x1
+ 4d7:	48 8b 85 e8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x118]
+ 4de:	48 3b 85 e0 fe ff ff 	cmp    rax,QWORD PTR [rbp-0x120]
+ 4e5:	0f 82 15 ff ff ff    	jb     400 <matrix_trace_inline+0x3c1>
+ 4eb:	48 8b 85 e0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x120]
+ 4f2:	48 01 85 d8 fe ff ff 	add    QWORD PTR [rbp-0x128],rax
+ 4f9:	48 8b 85 e0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x120]
+ 500:	48 01 85 c8 fe ff ff 	add    QWORD PTR [rbp-0x138],rax
+ 507:	48 8b 85 c8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x138]
+ 50e:	48 2b 85 d0 fe ff ff 	sub    rax,QWORD PTR [rbp-0x130]
+ 515:	48 3d ff 0f 00 00    	cmp    rax,0xfff
+ 51b:	76 32                	jbe    54f <matrix_trace_inline+0x510>
+ 51d:	48 8b 8d 20 ff ff ff 	mov    rcx,QWORD PTR [rbp-0xe0]
+ 524:	48 8b 95 c8 fe ff ff 	mov    rdx,QWORD PTR [rbp-0x138]
+ 52b:	48 8b b5 90 fe ff ff 	mov    rsi,QWORD PTR [rbp-0x170]
+ 532:	48 8b 85 98 fe ff ff 	mov    rax,QWORD PTR [rbp-0x168]
+ 539:	48 89 c7             	mov    rdi,rax
+ 53c:	e8 bf fa ff ff       	call   0 <report_progress>
+ 541:	48 8b 85 c8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x138]
+ 548:	48 89 85 d0 fe ff ff 	mov    QWORD PTR [rbp-0x130],rax
+ 54f:	48 8b 85 d8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x128]
+ 556:	48 3b 85 00 ff ff ff 	cmp    rax,QWORD PTR [rbp-0x100]
+ 55d:	0f 82 3f fe ff ff    	jb     3a2 <matrix_trace_inline+0x363>
+ 563:	48 c7 85 d8 fe ff ff 00 00 00 00 	mov    QWORD PTR [rbp-0x128],0x0
+ 56e:	e9 14 03 00 00       	jmp    887 <matrix_trace_inline+0x848>
+ 573:	48 8b 85 18 ff ff ff 	mov    rax,QWORD PTR [rbp-0xe8]
+ 57a:	48 2b 85 d8 fe ff ff 	sub    rax,QWORD PTR [rbp-0x128]
+ 581:	48 89 85 f0 fe ff ff 	mov    QWORD PTR [rbp-0x110],rax
+ 588:	48 8b 85 d0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x130]
+ 58f:	48 2b 85 c8 fe ff ff 	sub    rax,QWORD PTR [rbp-0x138]
+ 596:	48 05 00 10 00 00    	add    rax,0x1000
+ 59c:	48 89 85 28 ff ff ff 	mov    QWORD PTR [rbp-0xd8],rax
+ 5a3:	48 8b 85 f0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x110]
+ 5aa:	48 39 85 28 ff ff ff 	cmp    QWORD PTR [rbp-0xd8],rax
+ 5b1:	73 0e                	jae    5c1 <matrix_trace_inline+0x582>
+ 5b3:	48 8b 85 28 ff ff ff 	mov    rax,QWORD PTR [rbp-0xd8]
+ 5ba:	48 89 85 f0 fe ff ff 	mov    QWORD PTR [rbp-0x110],rax
+ 5c1:	48 c7 85 f8 fe ff ff 00 00 00 00 	mov    QWORD PTR [rbp-0x108],0x0
+ 5cc:	e9 3e 02 00 00       	jmp    80f <matrix_trace_inline+0x7d0>
+ 5d1:	48 8b 95 d8 fe ff ff 	mov    rdx,QWORD PTR [rbp-0x128]
+ 5d8:	48 8b 85 f8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x108]
+ 5df:	48 01 d0             	add    rax,rdx
+ 5e2:	48 89 85 30 ff ff ff 	mov    QWORD PTR [rbp-0xd0],rax
+ 5e9:	48 8b 85 30 ff ff ff 	mov    rax,QWORD PTR [rbp-0xd0]
+ 5f0:	ba 00 00 00 00       	mov    edx,0x0
+ 5f5:	48 f7 b5 00 ff ff ff 	div    QWORD PTR [rbp-0x100]
+ 5fc:	48 89 85 38 ff ff ff 	mov    QWORD PTR [rbp-0xc8],rax
+ 603:	48 8b 85 30 ff ff ff 	mov    rax,QWORD PTR [rbp-0xd0]
+ 60a:	ba 00 00 00 00       	mov    edx,0x0
+ 60f:	48 f7 b5 00 ff ff ff 	div    QWORD PTR [rbp-0x100]
+ 616:	48 89 95 40 ff ff ff 	mov    QWORD PTR [rbp-0xc0],rdx
+ 61d:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 624:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+ 627:	48 8b 85 38 ff ff ff 	mov    rax,QWORD PTR [rbp-0xc8]
+ 62e:	48 0f af 85 08 ff ff ff 	imul   rax,QWORD PTR [rbp-0xf8]
+ 636:	48 89 c1             	mov    rcx,rax
+ 639:	48 8b 85 40 ff ff ff 	mov    rax,QWORD PTR [rbp-0xc0]
+ 640:	48 01 c8             	add    rax,rcx
+ 643:	48 c1 e0 02          	shl    rax,0x2
+ 647:	48 01 d0             	add    rax,rdx
+ 64a:	8b 00                	mov    eax,DWORD PTR [rax]
+ 64c:	89 85 bc fe ff ff    	mov    DWORD PTR [rbp-0x144],eax
+ 652:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+ 659:	48 8b 50 08          	mov    rdx,QWORD PTR [rax+0x8]
+ 65d:	48 8b 85 40 ff ff ff 	mov    rax,QWORD PTR [rbp-0xc0]
+ 664:	48 0f af 85 08 ff ff ff 	imul   rax,QWORD PTR [rbp-0xf8]
+ 66c:	48 89 c1             	mov    rcx,rax
+ 66f:	48 8b 85 38 ff ff ff 	mov    rax,QWORD PTR [rbp-0xc8]
+ 676:	48 01 c8             	add    rax,rcx
+ 679:	48 c1 e0 02          	shl    rax,0x2
+ 67d:	48 01 d0             	add    rax,rdx
+ 680:	8b 00                	mov    eax,DWORD PTR [rax]
+ 682:	89 85 c0 fe ff ff    	mov    DWORD PTR [rbp-0x140],eax
+ 688:	8b 85 bc fe ff ff    	mov    eax,DWORD PTR [rbp-0x144]
+ 68e:	48 98                	cdqe
+ 690:	48 89 c1             	mov    rcx,rax
+ 693:	48 89 c3             	mov    rbx,rax
+ 696:	48 c1 fb 3f          	sar    rbx,0x3f
+ 69a:	8b 85 c0 fe ff ff    	mov    eax,DWORD PTR [rbp-0x140]
+ 6a0:	48 98                	cdqe
+ 6a2:	48 99                	cqo
+ 6a4:	48 89 df             	mov    rdi,rbx
+ 6a7:	48 0f af f8          	imul   rdi,rax
+ 6ab:	48 89 d6             	mov    rsi,rdx
+ 6ae:	48 0f af f1          	imul   rsi,rcx
+ 6b2:	48 01 fe             	add    rsi,rdi
+ 6b5:	48 f7 e1             	mul    rcx
+ 6b8:	48 8d 0c 16          	lea    rcx,[rsi+rdx*1]
+ 6bc:	48 89 ca             	mov    rdx,rcx
+ 6bf:	48 89 45 b0          	mov    QWORD PTR [rbp-0x50],rax
+ 6c3:	48 89 55 b8          	mov    QWORD PTR [rbp-0x48],rdx
+ 6c7:	48 89 45 b0          	mov    QWORD PTR [rbp-0x50],rax
+ 6cb:	48 89 55 b8          	mov    QWORD PTR [rbp-0x48],rdx
+ 6cf:	48 8b 4d d0          	mov    rcx,QWORD PTR [rbp-0x30]
+ 6d3:	48 8b 5d d8          	mov    rbx,QWORD PTR [rbp-0x28]
+ 6d7:	be 00 00 00 00       	mov    esi,0x0
+ 6dc:	bf 00 00 00 00       	mov    edi,0x0
+ 6e1:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 6e5:	48 8b 55 b8          	mov    rdx,QWORD PTR [rbp-0x48]
+ 6e9:	48 01 c8             	add    rax,rcx
+ 6ec:	48 11 da             	adc    rdx,rbx
+ 6ef:	71 0a                	jno    6fb <matrix_trace_inline+0x6bc>
+ 6f1:	be 01 00 00 00       	mov    esi,0x1
+ 6f6:	bf 00 00 00 00       	mov    edi,0x0
+ 6fb:	48 89 45 80          	mov    QWORD PTR [rbp-0x80],rax
+ 6ff:	48 89 55 88          	mov    QWORD PTR [rbp-0x78],rdx
+ 703:	48 89 f0             	mov    rax,rsi
+ 706:	48 89 fa             	mov    rdx,rdi
+ 709:	83 e0 01             	and    eax,0x1
+ 70c:	84 c0                	test   al,al
+ 70e:	74 32                	je     742 <matrix_trace_inline+0x703>
+ 710:	c7 45 c0 02 00 00 00 	mov    DWORD PTR [rbp-0x40],0x2
+ 717:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 71e:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 722:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 726:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 729:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 72d:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 731:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 735:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 739:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 73d:	e9 b3 01 00 00       	jmp    8f5 <matrix_trace_inline+0x8b6>
+ 742:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 746:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 74a:	48 89 45 90          	mov    QWORD PTR [rbp-0x70],rax
+ 74e:	48 89 55 98          	mov    QWORD PTR [rbp-0x68],rdx
+ 752:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 756:	48 8b 55 98          	mov    rdx,QWORD PTR [rbp-0x68]
+ 75a:	48 89 85 48 ff ff ff 	mov    QWORD PTR [rbp-0xb8],rax
+ 761:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+ 765:	48 8b 55 98          	mov    rdx,QWORD PTR [rbp-0x68]
+ 769:	48 89 d0             	mov    rax,rdx
+ 76c:	31 d2                	xor    edx,edx
+ 76e:	48 89 85 50 ff ff ff 	mov    QWORD PTR [rbp-0xb0],rax
+ 775:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+ 779:	48 89 85 58 ff ff ff 	mov    QWORD PTR [rbp-0xa8],rax
+ 780:	48 83 7d b8 00       	cmp    QWORD PTR [rbp-0x48],0x0
+ 785:	79 09                	jns    790 <matrix_trace_inline+0x751>
+ 787:	48 c7 c0 ff ff ff ff 	mov    rax,0xffffffffffffffff
+ 78e:	eb 05                	jmp    795 <matrix_trace_inline+0x756>
+ 790:	b8 00 00 00 00       	mov    eax,0x0
+ 795:	48 89 85 60 ff ff ff 	mov    QWORD PTR [rbp-0xa0],rax
+ 79c:	48 8b 8d 58 ff ff ff 	mov    rcx,QWORD PTR [rbp-0xa8]
+ 7a3:	48 8b b5 60 ff ff ff 	mov    rsi,QWORD PTR [rbp-0xa0]
+ 7aa:	48 8b 95 48 ff ff ff 	mov    rdx,QWORD PTR [rbp-0xb8]
+ 7b1:	48 8b 85 50 ff ff ff 	mov    rax,QWORD PTR [rbp-0xb0]
+ 7b8:	48 01 ca             	add    rdx,rcx
+ 7bb:	48 11 f0             	adc    rax,rsi
+ 7be:	48 89 95 48 ff ff ff 	mov    QWORD PTR [rbp-0xb8],rdx
+ 7c5:	48 89 85 50 ff ff ff 	mov    QWORD PTR [rbp-0xb0],rax
+ 7cc:	48 8b 85 50 ff ff ff 	mov    rax,QWORD PTR [rbp-0xb0]
+ 7d3:	ba 00 00 00 00       	mov    edx,0x0
+ 7d8:	48 89 c2             	mov    rdx,rax
+ 7db:	31 c0                	xor    eax,eax
+ 7dd:	48 8b 8d 48 ff ff ff 	mov    rcx,QWORD PTR [rbp-0xb8]
+ 7e4:	bb 00 00 00 00       	mov    ebx,0x0
+ 7e9:	48 09 c8             	or     rax,rcx
+ 7ec:	48 09 da             	or     rdx,rbx
+ 7ef:	48 89 45 a0          	mov    QWORD PTR [rbp-0x60],rax
+ 7f3:	48 89 55 a8          	mov    QWORD PTR [rbp-0x58],rdx
+ 7f7:	48 8b 45 a0          	mov    rax,QWORD PTR [rbp-0x60]
+ 7fb:	48 8b 55 a8          	mov    rdx,QWORD PTR [rbp-0x58]
+ 7ff:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+ 803:	48 89 55 d8          	mov    QWORD PTR [rbp-0x28],rdx
+ 807:	48 83 85 f8 fe ff ff 01 	add    QWORD PTR [rbp-0x108],0x1
+ 80f:	48 8b 85 f8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x108]
+ 816:	48 3b 85 f0 fe ff ff 	cmp    rax,QWORD PTR [rbp-0x110]
+ 81d:	0f 82 ae fd ff ff    	jb     5d1 <matrix_trace_inline+0x592>
+ 823:	48 8b 85 f0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x110]
+ 82a:	48 01 85 d8 fe ff ff 	add    QWORD PTR [rbp-0x128],rax
+ 831:	48 8b 85 f0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x110]
+ 838:	48 01 85 c8 fe ff ff 	add    QWORD PTR [rbp-0x138],rax
+ 83f:	48 8b 85 c8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x138]
+ 846:	48 2b 85 d0 fe ff ff 	sub    rax,QWORD PTR [rbp-0x130]
+ 84d:	48 3d ff 0f 00 00    	cmp    rax,0xfff
+ 853:	76 32                	jbe    887 <matrix_trace_inline+0x848>
+ 855:	48 8b 8d 20 ff ff ff 	mov    rcx,QWORD PTR [rbp-0xe0]
+ 85c:	48 8b 95 c8 fe ff ff 	mov    rdx,QWORD PTR [rbp-0x138]
+ 863:	48 8b b5 90 fe ff ff 	mov    rsi,QWORD PTR [rbp-0x170]
+ 86a:	48 8b 85 98 fe ff ff 	mov    rax,QWORD PTR [rbp-0x168]
+ 871:	48 89 c7             	mov    rdi,rax
+ 874:	e8 87 f7 ff ff       	call   0 <report_progress>
+ 879:	48 8b 85 c8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x138]
+ 880:	48 89 85 d0 fe ff ff 	mov    QWORD PTR [rbp-0x130],rax
+ 887:	48 8b 85 d8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x128]
+ 88e:	48 3b 85 18 ff ff ff 	cmp    rax,QWORD PTR [rbp-0xe8]
+ 895:	0f 82 d8 fc ff ff    	jb     573 <matrix_trace_inline+0x534>
+ 89b:	48 8b 85 d0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x130]
+ 8a2:	48 3b 85 20 ff ff ff 	cmp    rax,QWORD PTR [rbp-0xe0]
+ 8a9:	74 24                	je     8cf <matrix_trace_inline+0x890>
+ 8ab:	48 8b 8d 20 ff ff ff 	mov    rcx,QWORD PTR [rbp-0xe0]
+ 8b2:	48 8b 95 20 ff ff ff 	mov    rdx,QWORD PTR [rbp-0xe0]
+ 8b9:	48 8b b5 90 fe ff ff 	mov    rsi,QWORD PTR [rbp-0x170]
+ 8c0:	48 8b 85 98 fe ff ff 	mov    rax,QWORD PTR [rbp-0x168]
+ 8c7:	48 89 c7             	mov    rdi,rax
+ 8ca:	e8 31 f7 ff ff       	call   0 <report_progress>
+ 8cf:	48 8b 8d a8 fe ff ff 	mov    rcx,QWORD PTR [rbp-0x158]
+ 8d6:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+ 8da:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+ 8de:	48 89 01             	mov    QWORD PTR [rcx],rax
+ 8e1:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+ 8e5:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+ 8e9:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+ 8ed:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+ 8f1:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+ 8f5:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+ 8f9:	64 48 2b 04 25 28 00 00 00 	sub    rax,QWORD PTR fs:0x28
+ 902:	74 05                	je     909 <matrix_trace_inline+0x8ca>
+ 904:	e8 00 00 00 00       	call   909 <matrix_trace_inline+0x8ca>	905: R_X86_64_PLT32	__stack_chk_fail-0x4
+ 909:	48 8b 85 a8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x158]
+ 910:	48 8b 5d f8          	mov    rbx,QWORD PTR [rbp-0x8]
+ 914:	c9                   	leave
+ 915:	c3                   	ret
